@@ -166,24 +166,25 @@ button {
 /* Адаптация для телефонов */
 @media (max-width: 860px) {
   @media (max-width: 860px) {
-  .hunt-badge,
-  .fox-menu-btn {
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.8s ease 0.4s;
+    .hunt-badge,
+    .fox-menu-btn {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.8s ease 0.4s;
+    }
+
+    body.ready .hunt-badge {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    body.ready .fox-menu-btn {
+      display: inline-flex !important;
+      opacity: 1;
+      pointer-events: auto;
+    }
   }
 
-  body.ready .hunt-badge {
-    opacity: 1;
-    pointer-events: auto;
-  }
-
-  body.ready .fox-menu-btn {
-    display: inline-flex !important;
-    opacity: 1;
-    pointer-events: auto;
-  }
-}
   html, body {
     width: 100%;
     max-width: 100%;
@@ -191,17 +192,20 @@ button {
     touch-action: pan-y;
     overscroll-behavior-x: none;
   }
+
   .page, .wrap, .hero, section, footer {
     max-width: 100%;
     overflow-x: clip;
     touch-action: pan-y;
   }
+
   .page { min-height: auto; padding: 80px 20px 36px; }
   #home {
     min-height: 0;
     padding: 74px 16px 18px;
     align-items: flex-start;
   }
+
   .hero {
     min-height: 0;
     height: auto;
@@ -700,3 +704,84 @@ button {
     opacity: .18 !important;
   }
 }
+
+/* Кнопка меню и счётчик цветочков: +20% и чуть ниже; шторка и текст ~в 2 раза больше */
+.fox-menu-btn {
+  top: 28px;
+  padding: 14px 29px;
+}
+.fox-text {
+  font-size: 14.5px;
+}
+.hunt-badge {
+  top: 28px;
+  left: clamp(18px, 4vw, 48px);
+  right: auto;
+  padding: 8px 17px;
+  font-size: 12.5px;
+}
+.hunt-badge img {
+  width: 22px;
+  height: 22px;
+}
+
+.curtain-menu {
+  min-height: 82vh;
+  padding: clamp(120px, 16vh, 180px) clamp(36px, 8vw, 140px) clamp(90px, 13vh, 140px);
+}
+.curtain-link {
+  font-size: clamp(44px, 5.4vw, 80px);
+  gap: 16px;
+  padding: 12px 4px;
+}
+
+@media (max-width: 860px) {
+  body.ready .fox-menu-btn {
+    top: 25px !important;
+    right: 14px !important;
+    width: 110px !important;
+    height: 46px !important;
+    padding: 0 14px !important;
+  }
+  .fox-menu-btn .fox-wrapper {
+    min-width: 70px !important;
+    min-height: 24px !important;
+  }
+  .fox-menu-btn .fox-text {
+    font-size: 13px !important;
+  }
+
+   @media (max-width: 860px) {
+  .hunt-badge {
+    top: 25px !important;
+    left: 14px !important;
+    right: auto !important;
+    height: 31px !important;
+    max-width: 104px !important;
+    padding: 0 11px !important;
+    font-size: 10px !important;
+  }
+}
+  .hunt-badge img {
+    width: 20px !important;
+    height: 20px !important;
+  }
+
+  .curtain-menu {
+    width: min(84vw, 500px) !important;
+    min-width: 300px !important;
+    max-width: 500px !important;
+    max-height: 90svh !important;
+    padding: 106px 28px 40px 30px !important;
+  }
+  .curtain-nav {
+    gap: 14px !important;
+  }
+  .curtain-nav .curtain-link {
+    min-height: 54px !important;
+    padding: 6px 2px !important;
+    font-size: clamp(38px, 9.6vw, 48px) !important;
+    line-height: 1.15 !important;
+  }
+}
+
